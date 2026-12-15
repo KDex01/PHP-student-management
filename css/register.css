@@ -1,0 +1,55 @@
+.registerH1 {
+    width: 50%;
+    text-align: center;
+    margin: 30px auto;
+}
+
+body {
+
+    min-height: 150vh;
+    font-family: sans-serif;
+}
+
+.studentRegister {
+    display: flex;
+    align-items: center;
+    width: 50%;
+    margin: auto;
+    padding: 30px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+}
+
+.studentRegister form {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    margin: auto;
+}
+
+.studentRegister form input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid blue;
+    margin: 10px 0;
+}
+
+select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid blue;
+    margin: 10px 0;
+}
+
+.studentRegister form input:focus {
+    border: 2px solid blue;
+}
+
+.studentRegister form input[type="submit"] {
+    border: none;
+    width: 50%;
+    margin: 10px auto 0 auto;
+    font-size: 1rem;
+    background-color: blue;
+    color: white;
+}

@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    background-color: darkblue;
+    color: white;
+    font-family: sans-serif;
+    align-items: center;
+    padding: 20px 30px;
+
+}
+
+.button {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.button button {
+    background-color: white;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 10px;
+}
+
+.button input {
+    padding: 8px 8px;
+    border-radius: 10px;
+    border: none;
+}

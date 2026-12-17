@@ -18,6 +18,12 @@ include("includes/header.php");
         <form action="index.php" method="post">
             <label>Student Name : </label>
             <input type="text" name="studentName">
+            Sex :
+            <div>
+                <input type="radio" value="male" name="sex"> Male
+                <input type="radio" value="female" name="sex"> Female
+            </div>
+
             <label>Password :</label>
             <input type="password" name="password">
             <label>ID : </label>
@@ -38,3 +44,9 @@ include("includes/header.php");
 </body>
 
 </html>
+
+<?php
+
+
+
+?>

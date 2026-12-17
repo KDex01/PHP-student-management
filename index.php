@@ -17,8 +17,8 @@ include("includes/header.php");
         <h2>You do not have an account yet.</h2>
         <h4>Are you a student or Admin?</h4>
         <div class="registerBtn">
-            <button style="background-color: darkblue">Student</button>
-            <button style="background-color: green">Admin</button>
+            <a href="register.php"><button style="background-color: darkblue" id="studentBtn">Student</button></a>
+            <a href="admin.php"><button style="background-color: green" id="adminBtn">Admin</button></a>
         </div>
     </div>
 

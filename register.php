@@ -1,5 +1,6 @@
 <?php
 include("includes/header.php");
+include("database.php");
 ?>
 
 <!DOCTYPE html>
@@ -38,6 +39,7 @@ include("includes/header.php");
             </select>
             <input type="submit" name="register" value="Register">
         </form>
+        <p><?php $error = ""; ?></p>
     </div>
 
 
@@ -47,6 +49,22 @@ include("includes/header.php");
 
 <?php
 
+if ($_SERVER["REQUEST_METHOD"] == "post") {
 
+    $studentName = filter_input(INPUT_POST, "studentName", FILTER_SANITIZE_SPECIAL_CHARS);
+    $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
+    $studentId = filter_input(INPUT_POST, "studentId", FILTER_SANITIZE_SPECIAL_CHARS);
+    $studentEmail = filter_input(INPUT_POST, "studentEmail", FILTER_VALIDATE_EMAIL);
+
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $sex = $_POST["sex"];
+    $major = $_POST["major"];
+
+    if (empty($studentName)) {
+        $err = "Please enter student name";
+    } elseif (empty($password)) {
+        $err = "Please enter password";
+    }
+}
 
 ?>

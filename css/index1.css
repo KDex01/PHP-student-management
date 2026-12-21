@@ -14,9 +14,9 @@
 }
 
 body {
-    background-color: mintcream;
+    background-color: hsl(0, 0%, 20%);
     font-family: sans-serif;
-    min-height: 100vh;
+    min-height: 150vh;
 }
 
 .registerBtn button {
@@ -32,7 +32,7 @@ body {
     justify-content: center;
     align-items: center;
     background-color: gray;
-    width: 50%;
+    width: 80%;
     margin: auto;
     border-radius: 20px;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
@@ -43,19 +43,6 @@ body {
 
 .studentList li {
     list-style: none;
-    background-color: white;
-    width: 100%;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    padding: 20px;
-    gap: 20px;
-    border-radius: 10px;
-    padding: 10px 30px;
-}
-
-.studentInfo {
-    margin: 0 20px;
 }
 
 .profilePic {
@@ -68,4 +55,40 @@ body {
     border: none;
     border-radius: 8px;
     color: white;
+}
+
+.studentBtn {
+    width: 100%;
+    max-width: 25%;
+    display: flex;
+    justify-content: center;
+}
+
+.info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-direction: row;
+    font-size: 1.1rem;
+}
+
+#name {
+    margin-bottom: 10px;
+}
+
+.studentInfo {
+    width: 100%;
+
+}
+
+.listContainer {
+    width: 100%;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+    border-radius: 10px;
+    padding: 10px 30px;
+    justify-content: space-between;
 }

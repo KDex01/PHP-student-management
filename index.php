@@ -10,7 +10,7 @@ include("database.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>student-management</title>
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/index1.css">
 </head>
 
 <body>
@@ -25,22 +25,38 @@ include("database.php");
 
     <div class="studentList">
         <ul>
-            <li>
-                <img src="img/wp11831807-berserk-skeleton-wallpapers.png" alt="profile" class="profilePic">
-                <div class="studentInfo">
-                    <h2>Student Name</h2>
-                    <span>Class</span>
-                    <span>Year</span>
-                    <span>Semeter</span>
-                    <span>Major</span>
-                </div>
-                <div class="studentBtn">
-                    <button style="background-color: green;">Edit</button>
-                    <button style="background-color: red;">Delete</button>
-                    <button style="background-color: gray;">More...</button>
-                </div>
+            <?php
+            $select = "SELECT * FROM student";
+            $result = mysqli_query($conn, $select);
 
-            </li>
+            if (mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
+
+            ?>
+                    <li>
+                        <div class="listContainer">
+                            <img src="img/wp11831807-berserk-skeleton-wallpapers.png" alt="profile" class="profilePic">
+                            <div class="studentInfo">
+                                <div id="name">
+                                    <h2><?php echo $row["studentName"]; ?></h2>
+                                </div>
+                                <div class="info">
+                                    <span>ID: <?php echo $row["studentId"]; ?></span>
+                                    <span>Sex: <?php echo $row["sex"]; ?></span>
+                                    <span>Major: <?php echo $row["major"]; ?></span>
+                                    <span>Email: <?php echo $row["email"]; ?></span>
+                                </div>
+                            </div>
+                            <div class="studentBtn">
+                                <button style="background-color: green;">Edit</button>
+                                <button style="background-color: red;">Delete</button>
+                                <button style="background-color: gray;">More...</button>
+                            </div>
+                        </div>
+
+                    </li>
+            <?php }
+            } ?>
         </ul>
     </div>
 
@@ -48,3 +64,9 @@ include("database.php");
 </body>
 
 </html>
+
+<?php
+
+mysqli_close($conn);
+
+?>

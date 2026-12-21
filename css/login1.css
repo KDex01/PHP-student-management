@@ -5,8 +5,10 @@
 }
 
 body {
-    min-height: 150vh;
+    background-color: hsl(0, 0%, 20%);
     font-family: sans-serif;
+    min-height: 150vh;
+    color: white;
 }
 
 .loginContainer {
@@ -14,6 +16,7 @@ body {
     width: 50%;
     margin: auto;
     border-radius: 20px;
+    background-color: hsl(0, 0%, 30%);
 }
 
 .loginContainer form {

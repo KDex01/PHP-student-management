@@ -1,6 +1,7 @@
 <?php
-include("includes/header.php");
 include("database.php");
+include("includes/header.php");
+
 ?>
 
 <!DOCTYPE html>
@@ -10,7 +11,7 @@ include("database.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>student-management</title>
-    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/register1.css">
 </head>
 
 <body>
@@ -21,8 +22,8 @@ include("database.php");
             <input type="text" name="studentName">
             Sex :
             <div>
-                <input type="radio" value="male" name="sex"> Male
-                <input type="radio" value="female" name="sex"> Female
+                <input type="radio" value="Male" name="sex"> Male
+                <input type="radio" value="Female" name="sex"> Female
             </div>
 
             <label>Password :</label>
@@ -39,7 +40,6 @@ include("database.php");
             </select>
             <input type="submit" name="register" value="Register">
         </form>
-        <p><?php $error = ""; ?></p>
     </div>
 
 
@@ -49,7 +49,7 @@ include("database.php");
 
 <?php
 
-if ($_SERVER["REQUEST_METHOD"] == "post") {
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $studentName = filter_input(INPUT_POST, "studentName", FILTER_SANITIZE_SPECIAL_CHARS);
     $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
@@ -61,10 +61,30 @@ if ($_SERVER["REQUEST_METHOD"] == "post") {
     $major = $_POST["major"];
 
     if (empty($studentName)) {
-        $err = "Please enter student name";
+        echo "Please enter student name";
     } elseif (empty($password)) {
-        $err = "Please enter password";
+        echo "Please enter password";
+    } elseif (empty($studentId)) {
+        echo "Please enter student ID";
+    } elseif (empty($studentEmail)) {
+        echo "Please enter Email";
+    } elseif (empty($major)) {
+        echo "Please select major";
+    } elseif (empty($sex)) {
+        echo "Please select sex";
+    } else {
+        $insert = "INSERT INTO student(studentName, sex, password, studentId, email, major)
+                VALUES ('$studentName', '$sex', '$hash', '$studentId', '$studentEmail', '$major')";
+
+        try {
+            mysqli_query($conn, $insert);
+        } catch (mysqli_sql_exception $e) {
+            echo "Error : $e";
+        }
     }
 }
 
+echo
+
+mysqli_close($conn);
 ?>

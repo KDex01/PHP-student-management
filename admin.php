@@ -1,5 +1,6 @@
 <?php
 include("includes/header.php");
+include("database.php");
 ?>
 
 <!DOCTYPE html>
@@ -9,13 +10,13 @@ include("includes/header.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log In</title>
-    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/login1.css">
 </head>
 
 <body>
     <h1 class="loginH1">Admin</h1>
     <div class="loginContainer">
-        <form action="index.php" method="post">
+        <form action="admin.php" method="post">
             <label>Uername :</label>
             <input type="text" name="username">
             <label>Password :</label>
@@ -26,3 +27,31 @@ include("includes/header.php");
 </body>
 
 </html>
+
+<?php
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
+    $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
+
+    if (empty($username)) {
+        echo "Please enter username";
+    } elseif (empty($password)) {
+        echo "Please enter password";
+    } else {
+        $insert = "INSERT INTO admin (adminName, adminPassword)
+                    VAlUES ('$username', '$password')";
+        try {
+            mysqli_query($conn, $insert);
+        } catch (mysqli_sql_exception $e) {
+            echo "Error : " . $e->getMessage();
+        }
+
+        $_SESSION["username"] = $username;
+        $_SESSION["password"] = $password;
+    }
+}
+
+mysqli_close($conn);
+
+?>

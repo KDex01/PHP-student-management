@@ -1,6 +1,7 @@
 <?php
 include("includes/header.php");
 include("database.php");
+
 ?>
 
 <!DOCTYPE html>
@@ -34,25 +35,25 @@ include("database.php");
 
             ?>
                     <li>
-                        <div class="listContainer">
-                            <img src="img/wp11831807-berserk-skeleton-wallpapers.png" alt="profile" class="profilePic">
-                            <div class="studentInfo">
-                                <div id="name">
-                                    <h2><?php echo $row["studentName"]; ?></h2>
-                                </div>
-                                <div class="info">
-                                    <span>ID: <?php echo $row["studentId"]; ?></span>
-                                    <span>Sex: <?php echo $row["sex"]; ?></span>
-                                    <span>Major: <?php echo $row["major"]; ?></span>
-                                    <span>Email: <?php echo $row["email"]; ?></span>
-                                </div>
+
+                        <img src="img/wp11831807-berserk-skeleton-wallpapers.png" alt="profile" class="profilePic">
+                        <div class="studentInfo">
+                            <div id="name">
+                                <h2><?php echo $row["studentName"]; ?></h2>
                             </div>
-                            <div class="studentBtn">
-                                <button style="background-color: green;">Edit</button>
-                                <button style="background-color: red;">Delete</button>
-                                <button style="background-color: gray;">More...</button>
+                            <div class="info">
+                                <span>ID: <?php echo $row["studentId"]; ?></span>
+                                <span>Sex: <?php echo $row["sex"]; ?></span>
+                                <span>Major: <?php echo $row["major"]; ?></span>
+                                <span>Email: <?php echo $row["email"]; ?></span>
                             </div>
                         </div>
+                        <div class="studentBtn">
+                            <button style="background-color: green;">Edit</button>
+                            <button style="background-color: red;">Delete</button>
+                            <button style="background-color: gray;">More...</button>
+                        </div>
+
 
                     </li>
             <?php }

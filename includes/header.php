@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <head>
     <link rel="stylesheet" href="css/header.css">
 </head>
@@ -14,7 +18,15 @@
             </div>
             <a href="register.php"><button class="register">Register</button></a>
             <a href="login.php"><button class="login">Log In</button></a>
-            <button class="logout">Log Out</button>
+            <button class="logout" name="Logout" value="logout">Log Out</button>
         </div>
+        <?php
+        echo $_SESSION["username"];
+        ?>
     </div>
 </header>
+
+<?php
+
+
+?>

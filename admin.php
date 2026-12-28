@@ -43,12 +43,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     VAlUES ('$username', '$password')";
         try {
             mysqli_query($conn, $insert);
+            $_SESSION["username"] = $username;
+            $_SESSION["password"] = $password;
         } catch (mysqli_sql_exception $e) {
             echo "Error : " . $e->getMessage();
         }
-
-        $_SESSION["username"] = $username;
-        $_SESSION["password"] = $password;
     }
 }
 

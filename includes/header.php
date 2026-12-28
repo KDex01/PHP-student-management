@@ -13,20 +13,37 @@ session_start();
         </a>
         <div class="button">
             <div>
-                <input type="text">
-                <span>search</span>
+                <form action="header.php" method="post">
+                    <input type="text">
+                    <span>search</span>
+                </form>
             </div>
             <a href="register.php"><button class="register">Register</button></a>
             <a href="login.php"><button class="login">Log In</button></a>
-            <button class="logout" name="Logout" value="logout">Log Out</button>
+            <?php
+            if (isset($_SESSION["username"])) { ?>
+                <form method="post">
+                    <input type="submit" class="logout" name="logout" value="Log Out">
+                </form>
+            <?php
+            } else {
+                echo "";
+            } ?>
         </div>
         <?php
-        echo $_SESSION["username"];
+        if (isset($_SESSION["username"])) {
+            echo $_SESSION["username"];
+        } else {
+            echo "";
+        }
         ?>
     </div>
 </header>
 
 <?php
 
+if (isset($_POST["logout"])) {
+    session_destroy();
+}
 
 ?>

@@ -75,14 +75,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         $insert = "INSERT INTO student(studentName, sex, password, studentId, email, major)
                 VALUES ('$studentName', '$sex', '$hash', '$studentId', '$studentEmail', '$major')";
-
         try {
             mysqli_query($conn, $insert);
+            $_SESSION["username"] = $studentName;
+            $_SESSION["password"] = $password;
         } catch (mysqli_sql_exception $e) {
             echo "Error : $e";
         }
-        $_SESSION["username"] = $studentName;
-        $_SESSION["password"] = $password;
     }
 }
 

@@ -1,5 +1,6 @@
 <?php
 include("includes/header.php");
+include("database.php");
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +16,7 @@ include("includes/header.php");
 <body>
     <h1 class="loginH1">Log In</h1>
     <div class="loginContainer">
-        <form action="index.php" method="post">
+        <form action="login.php" method="post">
             <label>Uername :</label>
             <input type="text" name="username">
             <label>Password :</label>
@@ -26,3 +27,35 @@ include("includes/header.php");
 </body>
 
 </html>
+
+<?php
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
+    $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
+
+
+
+    if (empty($username)) {
+        echo "Please enter username";
+    } elseif (empty($password)) {
+        echo "Please enter password";
+    } else {
+        $selectUsername = "SELECT studentName, password FROM student";
+        $result = mysqli_query($conn, $selectUsername);
+
+        if (mysqli_num_rows($result) > 0) {
+            while ($found = mysqli_fetch_assoc($result)) {
+                if ($username == $found["studentName"] && $password == $found["password"]) {
+
+                    $_SESSION["username"] = $username;
+                }
+            }
+        }
+    }
+}
+
+
+mysqli_close($conn);
+?>

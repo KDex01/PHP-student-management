@@ -61,7 +61,7 @@ body {
     max-height: 50px;
 }
 
-.studentBtn button {
+.studentBtn input {
     padding: 8px 10px;
     border: none;
     border-radius: 8px;
@@ -95,4 +95,16 @@ body {
     flex: 1;
     min-width: 0;
     width: 100%;
+}
+
+#edit {
+    background-color: green;
+}
+
+#delete {
+    background-color: red;
+}
+
+#more {
+    background-color: gray;
 }

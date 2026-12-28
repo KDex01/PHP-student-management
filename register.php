@@ -1,5 +1,5 @@
 <?php
-include("database.php");
+include("database/database.php");
 include("includes/header.php");
 
 ?>
@@ -17,7 +17,7 @@ include("includes/header.php");
 <body>
     <h1 class="registerH1">Register as Student</h1>
     <div class="studentRegister">
-        <form action="index.php" method="post">
+        <form action="<?php htmlspecialchars($_SERVER["PHP_SELF"]) ?>" method="post">
             <label>Student Name : </label>
             <input type="text" name="studentName">
             Sex :
@@ -79,6 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             mysqli_query($conn, $insert);
             $_SESSION["username"] = $studentName;
             $_SESSION["password"] = $password;
+            header("Location: index.php");
         } catch (mysqli_sql_exception $e) {
             echo "Error : $e";
         }

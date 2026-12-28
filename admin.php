@@ -1,6 +1,6 @@
 <?php
 include("includes/header.php");
-include("database.php");
+include("database/database.php");
 ?>
 
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ include("database.php");
 <body>
     <h1 class="loginH1">Admin</h1>
     <div class="loginContainer">
-        <form action="admin.php" method="post">
+        <form action="<?php htmlspecialchars($_SERVER["PHP_SELF"]) ?>" method="post">
             <label>Uername :</label>
             <input type="text" name="username">
             <label>Password :</label>
@@ -45,6 +45,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             mysqli_query($conn, $insert);
             $_SESSION["username"] = $username;
             $_SESSION["password"] = $password;
+
+            header("Location: index.php");
         } catch (mysqli_sql_exception $e) {
             echo "Error : " . $e->getMessage();
         }

@@ -3,7 +3,7 @@ session_start();
 ?>
 
 <head>
-    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/header1.css">
 </head>
 
 <header>
@@ -11,32 +11,29 @@ session_start();
         <a href="index.php" style="text-decoration: none; color: white;">
             <h1>Student Management</h1>
         </a>
-        <div class="button">
+        <div class="button ">
             <div>
                 <form action="header.php" method="post">
                     <input type="text">
                     <span>search</span>
                 </form>
             </div>
-            <a href="register.php"><button class="register">Register</button></a>
-            <a href="login.php"><button class="login">Log In</button></a>
-            <?php
-            if (isset($_SESSION["username"])) { ?>
+
+            <?php if (!isset($_SESSION["username"])) { ?>
+                <a href="register.php"><button class="register">Register</button></a>
+                <a href="login.php"><button class="login">Log In</button></a>
+            <?php } ?>
+
+            <?php if (isset($_SESSION["username"])) { ?>
+                <span class="username"><?php echo $_SESSION["username"]; ?></span>
+            <?php } ?>
+
+            <?php if (isset($_SESSION["username"])) { ?>
                 <form method="post">
-                    <input type="submit" class="logout" name="logout" value="Log Out">
+                    <input type="submit" name="logout" value="Log Out">
                 </form>
-            <?php
-            } else {
-                echo "";
-            } ?>
+            <?php } ?>
         </div>
-        <?php
-        if (isset($_SESSION["username"])) {
-            echo $_SESSION["username"];
-        } else {
-            echo "";
-        }
-        ?>
     </div>
 </header>
 

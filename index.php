@@ -1,6 +1,6 @@
 <?php
 include("includes/header.php");
-include("database.php");
+include("database/database.php");
 
 ?>
 
@@ -11,7 +11,7 @@ include("database.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>student-management</title>
-    <link rel="stylesheet" href="css/index1.css">
+    <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
@@ -32,7 +32,6 @@ include("database.php");
 
             if (mysqli_num_rows($result) > 0) {
                 while ($row = mysqli_fetch_assoc($result)) {
-
             ?>
                     <li>
 
@@ -49,24 +48,33 @@ include("database.php");
                             </div>
                         </div>
                         <div class="studentBtn">
-                            <button style="background-color: green;">Edit</button>
-                            <button style="background-color: red;">Delete</button>
-                            <button style="background-color: gray;">More...</button>
+                            <form method="post">
+                                <input type="submit" name="edit" value="Edit" id="edit">
+                                <input type="submit" name="delete" value="Delete" id="delete">
+                                <input type="submit" name="more" value="More..." id="more">
+                            </form>
                         </div>
-
-
                     </li>
-            <?php }
+            <?php
+                    if (isset($_POST["delete"])) {
+                        $delete = "DELETE FROM student WHERE studentId = {$row["studentId"]};";
+                        try {
+                            mysqli_query($conn, $delete);
+                        } catch (mysqli_sql_exception $e) {
+                            echo $e->getMessage();
+                        }
+                    }
+                }
             } ?>
         </ul>
     </div>
-
-
 </body>
 
 </html>
 
 <?php
+
+
 
 mysqli_close($conn);
 

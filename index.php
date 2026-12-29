@@ -2,6 +2,16 @@
 include("includes/header.php");
 include("database/database.php");
 
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete"])) {
+    $studentId = $_POST["studentId"];
+
+    $stmt = mysqli_prepare($conn, "DELETE FROM student WHERE studentId = ?");
+    mysqli_stmt_bind_param($stmt, "s", $studentId);
+    mysqli_stmt_execute($stmt);
+
+    //header("Location: {$_SERVER["PHP_SELF"]}");
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -34,7 +44,6 @@ include("database/database.php");
                 while ($row = mysqli_fetch_assoc($result)) {
             ?>
                     <li>
-
                         <img src="img/wp11831807-berserk-skeleton-wallpapers.png" alt="profile" class="profilePic">
                         <div class="studentInfo">
                             <div id="name">
@@ -49,6 +58,7 @@ include("database/database.php");
                         </div>
                         <div class="studentBtn">
                             <form method="post">
+                                <input type="hidden" name="studentId" value="<?php echo htmlspecialchars($row["studentId"]) ?>">
                                 <input type="submit" name="edit" value="Edit" id="edit">
                                 <input type="submit" name="delete" value="Delete" id="delete">
                                 <input type="submit" name="more" value="More..." id="more">
@@ -56,14 +66,6 @@ include("database/database.php");
                         </div>
                     </li>
             <?php
-                    if (isset($_POST["delete"])) {
-                        $delete = "DELETE FROM student WHERE studentId = {$row["studentId"]};";
-                        try {
-                            mysqli_query($conn, $delete);
-                        } catch (mysqli_sql_exception $e) {
-                            echo $e->getMessage();
-                        }
-                    }
                 }
             } ?>
         </ul>

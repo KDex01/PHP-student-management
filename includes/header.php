@@ -1,5 +1,10 @@
 <?php
+
 session_start();
+
+if (isset($_POST["logout"])) {
+    session_destroy();
+}
 ?>
 
 <head>
@@ -36,11 +41,3 @@ session_start();
         </div>
     </div>
 </header>
-
-<?php
-
-if (isset($_POST["logout"])) {
-    session_destroy();
-}
-
-?>

@@ -3,7 +3,7 @@ include("includes/header.php");
 include("database/database.php");
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete"])) {
-    $studentId = $_POST["studentId"];
+    $studentId = $_POST["student"];
 
     $stmt = mysqli_prepare($conn, "DELETE FROM student WHERE studentId = ?");
     mysqli_stmt_bind_param($stmt, "s", $studentId);
@@ -12,6 +12,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete"])) {
     //header("Location: {$_SERVER["PHP_SELF"]}");
 }
 
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["edit"])) {
+    $sudentId = $_POST["studentId"];
+    header("Location: edit.php?student=" . urldecode($sudentId));
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -22,6 +27,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>student-management</title>
     <link rel="stylesheet" href="css/index.css">
+    <style>
+        <?php if (isset($_SESSION["username"])) { ?>.questionContainer {
+            display: none;
+        }
+
+        <?php } ?>
+    </style>
 </head>
 
 <body>
@@ -75,6 +87,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete"])) {
 </html>
 
 <?php
+
+
 
 
 

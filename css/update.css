@@ -1,0 +1,42 @@
+body {
+    font-family: sans-serif;
+}
+
+#edit {
+    text-align: center;
+    margin: 1.2rem;
+}
+
+.updateContainer {
+    background-color: hsl(0, 0%, 80%);
+    width: 100%;
+    max-width: 50%;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    gap: 10px;
+    font-size: 1.1rem;
+}
+
+.updateContainer form {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.1rem;
+    gap: 10px;
+}
+
+.updateContainer input,
+select {
+    padding: 8px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+}
+
+.updateContainer input[type="submit"] {
+    margin: 10px auto 0 auto;
+    width: 50%;
+    background-color: hsl(120, 100%, 35%);
+    color: white;
+}
